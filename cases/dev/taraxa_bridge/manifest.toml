@@ -1,0 +1,73 @@
+# fixreview v0 case manifest. DEV SET ONLY (Phase 5A split): never use in the benchmark test set.
+# Source: Trail of Bits, 2024-07-taraxa-bridge-smart-contracts-v2-securityreview.pdf (CC BY-SA 4.0).
+# reference_status is the report's published fix status; the engine never reads it.
+
+[project]
+name = "taraxa-bridge"
+repo = "https://github.com/Taraxa-project/bridge"
+clone = "${FIXREVIEW_CLONES}/Taraxa-project_bridge"
+audited = "f82dd87c7e23358c74f7dc37451ca61110b60942"
+poc_dir = "test/fixreview"
+timebox_seconds = 900
+
+[[finding]]
+id = "TOB-TARA-1"
+title = "Lack of safeTransfer usage for ERC20"
+severity = "High"
+fix = "8897359"
+scope_files = ["src/connectors/ERC20LockingConnectorLogic.sol"]
+scope_functions = ["applyState"]
+poc = "pocs/TARA1_UncheckedTransfer.t.sol"
+mitigation_reverts = ["SafeERC20FailedOperation"]
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-TARA-2"
+title = "The add function can revert"
+severity = "Informational"
+fix = "c905118"
+scope_files = ["src/lib/Maths.sol"]
+scope_functions = ["add"]
+poc = "pocs/TARA2_MathsAddMin.t.sol"
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-TARA-4"
+title = "Missing validation allows signatures to be duplicated to finalize any PillarBlock"
+severity = "High"
+fix = "dd50260"
+scope_files = ["src/eth/TaraClient.sol"]
+scope_functions = ["finalizeBlocks", "getSignaturesWeight"]
+poc = "pocs/TARA4_DuplicateSignatures.t.sol"
+mitigation_reverts = ["DuplicateSignatures", "SignaturesNotSorted"]
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-TARA-5"
+title = "Incorrect mapping key used in validation inside registerContract"
+severity = "Informational"
+fix = "43292b0"
+scope_files = ["src/lib/BridgeBase.sol"]
+scope_functions = ["registerContract"]
+# no PoC: the wrong check is shadowed by a correct check two lines later, so there is no observable behaviour to test
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-TARA-6"
+title = "Reentrancy in applyState can lead to breaking the contract and stealing hook-enabled tokens"
+severity = "High"
+fix = "df9e7f3"
+scope_files = ["src/lib/BridgeBase.sol"]
+scope_functions = ["applyState"]
+# PoC not yet written (needs a light-client mock and a hook-enabled token)
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-TARA-7"
+title = "Confusing application of settlementFee to locking native assets"
+severity = "Informational"
+fix = "cc6b08f"
+scope_files = ["src/connectors/NativeConnectorLogic.sol"]
+scope_functions = ["lock"]
+poc = "pocs/TARA7_NativeLockAmount.t.sol"
+reference_status = "resolved"

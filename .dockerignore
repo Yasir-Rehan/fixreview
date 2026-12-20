@@ -1,0 +1,5 @@
+*
+!fixreview/
+!tests/
+!docker/
+**/__pycache__

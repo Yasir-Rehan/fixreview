@@ -1,0 +1,54 @@
+fixreview
+Copyright 2026 The fixreview authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Third-party tools invoked by fixreview (NOT included in or distributed with it)
+-------------------------------------------------------------------------------
+
+fixreview does not bundle, link, import or modify any of the following. It
+runs them only as separate external processes, located on the user's machine.
+Users install them separately, under their own licences.
+
+* Slither (https://github.com/crytic/slither)
+  Licence: GNU Affero General Public License v3.0 (AGPL-3.0).
+  Its compilation layer crytic-compile (https://github.com/crytic/crytic-compile)
+  is also AGPL-3.0.
+  fixreview calls the `slither` executable as an external process (by default
+  from a separate virtual environment, tools/slither-venv) and reads only its
+  JSON output. No Slither source code is imported or redistributed.
+
+* Foundry: forge, cast, anvil (https://github.com/foundry-rs/foundry)
+  Licence: dual-licensed under MIT OR Apache-2.0 (repository files
+  LICENSE-MIT and LICENSE-APACHE).
+  fixreview calls the `forge` executable as an external process. A project
+  manifest may point to a pinned Foundry release binary that the user
+  downloaded from the official GitHub releases. Every evidence pack records
+  the forge and Slither versions used (the packs in cases/ were generated
+  with forge 1.10.1 and Slither 0.11.3).
+
+* forge-std (https://github.com/foundry-rs/forge-std)
+  Licence: MIT OR Apache-2.0. It is used only inside the target projects being
+  reviewed (as their own dependency), never by fixreview itself.
+
+* git, Python (standard library only), and optionally npm/yarn for a target
+  project's own install step.
+
+-------------------------------------------------------------------------------
+Case data and demo material (cases/)
+-------------------------------------------------------------------------------
+
+* The dev/demo case manifests reference audit findings by ID and short title
+  from Trail of Bits public security reviews
+  (https://github.com/trailofbits/publications), licensed under Creative
+  Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Finding titles are
+  attributed to Trail of Bits. Any redistribution of excerpts must keep that
+  licence and attribution.
+* The PoC tests under cases/ are original work by the fixreview authors, written
+  with knowledge of the published fixes. They import the reviewed projects'
+  own code and test fixtures, which remain under those projects' licences
+  and are not redistributed here.
+* Evidence packs under cases/*/packs/ contain file paths, function names,
+  commit hashes and tool output about third-party repositories. Those
+  repositories keep their own licences.

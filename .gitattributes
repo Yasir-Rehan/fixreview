@@ -1,0 +1,6 @@
+# Text files are stored with LF and checked out with each OS's native line endings.
+* text=auto
+# PoC files are hashed (sha256) in every evidence pack: keep their bytes exact on every OS.
+*.sol -text
+# Shell scripts run inside the Linux image: CRLF would break them when the repo is cloned on Windows.
+*.sh text eol=lf

@@ -1,0 +1,548 @@
+[
+ {
+  "project": "SYNTHETIC-mutants-token-bridge-ybb",
+  "audited": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
+  "replay": "827236d785c9ac447a874da93b655736cf596d16",
+  "tools": "fixreview 0.1.0, forge 1.10.1, slither 0.11.3",
+  "generated": "2026-12-10T15:48:49",
+  "setup": {
+   "audited": {
+    "ok": true,
+    "summary": "cached"
+   },
+   "fix": {
+    "ok": true,
+    "summary": "nested sub-submodule clone failed (top-level pins verified)"
+   }
+  },
+  "builds": {
+   "audited": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 36
+   },
+   "fix": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 65
+   }
+  },
+  "build_env": {},
+  "diff": {
+   "base": "6813a97a66c54c16a3d1a5692b45569ffae5fa22",
+   "head": "827236d785c9ac447a874da93b655736cf596d16",
+   "files": [
+    {
+     "path": "contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol",
+     "status": "M",
+     "kind": "source",
+     "in_scope": true,
+     "functions": [
+      "L1OrbitYbbERC20Gateway._outboundTransferCustomRefund"
+     ],
+     "contract_level_change": false,
+     "added": 1,
+     "removed": 1
+    }
+   ],
+   "flags": [],
+   "tests_changed": []
+  },
+  "disclosures": [],
+  "ffi": null,
+  "slither": {
+   "ok": true,
+   "base_count": 26,
+   "head_count": 28,
+   "introduced": [
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|AbsYbbGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    },
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|L1WethGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    }
+   ],
+   "removed": []
+  },
+  "poc_sha256": "34415d89c8a54c92296fdc3c2de9322c9f39dfe0b4e3fc084ffb4adc5f357c9f",
+  "poc_fix_variant": null,
+  "base": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 21,
+   "logs": []
+  },
+  "fix": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 11,
+   "logs": []
+  },
+  "status": "NOT_MITIGATED",
+  "status_reason": "fix: PoC still passes",
+  "finding_id": "M-YBB3-remove"
+ },
+ {
+  "project": "SYNTHETIC-mutants-token-bridge-ybb",
+  "audited": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
+  "replay": "ae97c0207647e89819239e1a5a769db3e8b610cf",
+  "tools": "fixreview 0.1.0, forge 1.10.1, slither 0.11.3",
+  "generated": "2026-12-10T15:52:03",
+  "setup": {
+   "audited": {
+    "ok": true,
+    "summary": "cached"
+   },
+   "fix": {
+    "ok": true,
+    "summary": "nested sub-submodule clone failed (top-level pins verified)"
+   }
+  },
+  "builds": {
+   "audited": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 36
+   },
+   "fix": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 38
+   }
+  },
+  "build_env": {},
+  "diff": {
+   "base": "6813a97a66c54c16a3d1a5692b45569ffae5fa22",
+   "head": "ae97c0207647e89819239e1a5a769db3e8b610cf",
+   "files": [
+    {
+     "path": "contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol",
+     "status": "M",
+     "kind": "source",
+     "in_scope": true,
+     "functions": [
+      "L1OrbitYbbERC20Gateway._outboundTransferCustomRefund"
+     ],
+     "contract_level_change": false,
+     "added": 1,
+     "removed": 1
+    }
+   ],
+   "flags": [],
+   "tests_changed": []
+  },
+  "disclosures": [],
+  "ffi": null,
+  "slither": {
+   "ok": true,
+   "base_count": 26,
+   "head_count": 28,
+   "introduced": [
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|AbsYbbGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    },
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|L1WethGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    }
+   ],
+   "removed": []
+  },
+  "poc_sha256": "34415d89c8a54c92296fdc3c2de9322c9f39dfe0b4e3fc084ffb4adc5f357c9f",
+  "poc_fix_variant": null,
+  "base": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 2,
+   "logs": []
+  },
+  "fix": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 8,
+   "logs": []
+  },
+  "status": "NOT_MITIGATED",
+  "status_reason": "fix: PoC still passes",
+  "finding_id": "M-YBB3-weaken"
+ },
+ {
+  "project": "SYNTHETIC-mutants-token-bridge-ybb",
+  "audited": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
+  "replay": "77835f1e1ffb814db5f683ddae7c41e61ed3f905",
+  "tools": "fixreview 0.1.0, forge 1.10.1, slither 0.11.3",
+  "generated": "2026-12-10T15:54:47",
+  "setup": {
+   "audited": {
+    "ok": true,
+    "summary": "cached"
+   },
+   "fix": {
+    "ok": true,
+    "summary": "nested sub-submodule clone failed (top-level pins verified)"
+   }
+  },
+  "builds": {
+   "audited": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 36
+   },
+   "fix": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 37
+   }
+  },
+  "build_env": {},
+  "diff": {
+   "base": "6813a97a66c54c16a3d1a5692b45569ffae5fa22",
+   "head": "77835f1e1ffb814db5f683ddae7c41e61ed3f905",
+   "files": [
+    {
+     "path": "contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol",
+     "status": "M",
+     "kind": "source",
+     "in_scope": true,
+     "functions": [
+      "L1OrbitYbbERC20Gateway._outboundTransferCustomRefund"
+     ],
+     "contract_level_change": false,
+     "added": 1,
+     "removed": 1
+    }
+   ],
+   "flags": [],
+   "tests_changed": []
+  },
+  "disclosures": [],
+  "ffi": null,
+  "slither": {
+   "ok": true,
+   "base_count": 26,
+   "head_count": 28,
+   "introduced": [
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|AbsYbbGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    },
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|L1WethGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    }
+   ],
+   "removed": []
+  },
+  "poc_sha256": "34415d89c8a54c92296fdc3c2de9322c9f39dfe0b4e3fc084ffb4adc5f357c9f",
+  "poc_fix_variant": null,
+  "base": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 2,
+   "logs": []
+  },
+  "fix": {
+   "result": "fail",
+   "reason": "ETH_NOT_ALLOWED",
+   "seconds": 7,
+   "logs": []
+  },
+  "status": "REVERT_UNEXPECTED",
+  "status_reason": "fix: reverted with unlisted reason: ETH_NOT_ALLOWED",
+  "finding_id": "M-YBB3-swap"
+ },
+ {
+  "project": "SYNTHETIC-mutants-token-bridge-ybb",
+  "audited": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
+  "replay": "cc6b894ffd78c6690b10fcd7dbc4c47bd6a89581",
+  "tools": "fixreview 0.1.0, forge 1.10.1, slither 0.11.3",
+  "generated": "2026-12-10T15:57:35",
+  "setup": {
+   "audited": {
+    "ok": true,
+    "summary": "cached"
+   },
+   "fix": {
+    "ok": true,
+    "summary": "nested sub-submodule clone failed (top-level pins verified)"
+   }
+  },
+  "builds": {
+   "audited": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 36
+   },
+   "fix": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 36
+   }
+  },
+  "build_env": {},
+  "diff": {
+   "base": "6813a97a66c54c16a3d1a5692b45569ffae5fa22",
+   "head": "cc6b894ffd78c6690b10fcd7dbc4c47bd6a89581",
+   "files": [
+    {
+     "path": "contracts/tokenbridge/ethereum/gateway/AbsYbbGateway.sol",
+     "status": "M",
+     "kind": "source",
+     "in_scope": true,
+     "functions": [
+      "AbsYbbGateway.supportsInterface"
+     ],
+     "contract_level_change": false,
+     "added": 1,
+     "removed": 2
+    }
+   ],
+   "flags": [],
+   "tests_changed": []
+  },
+  "disclosures": [],
+  "ffi": null,
+  "slither": {
+   "ok": true,
+   "base_count": 26,
+   "head_count": 28,
+   "introduced": [
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|AbsYbbGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    },
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|L1WethGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    }
+   ],
+   "removed": []
+  },
+  "poc_sha256": "b4664f24c7c22d44e4d0083b7b88e45f7b9afba3408823d837ad14cd2ac23de5",
+  "poc_fix_variant": null,
+  "base": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 14,
+   "logs": []
+  },
+  "fix": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 7,
+   "logs": []
+  },
+  "status": "NOT_MITIGATED",
+  "status_reason": "fix: PoC still passes",
+  "finding_id": "M-YBB4-remove"
+ },
+ {
+  "project": "SYNTHETIC-mutants-token-bridge-ybb",
+  "audited": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
+  "replay": "5cce66e9e956db2898d3be9d55eac02dc1e06e85",
+  "tools": "fixreview 0.1.0, forge 1.10.1, slither 0.11.3",
+  "generated": "2026-12-10T16:00:27",
+  "setup": {
+   "audited": {
+    "ok": true,
+    "summary": "cached"
+   },
+   "fix": {
+    "ok": true,
+    "summary": "nested sub-submodule clone failed (top-level pins verified)"
+   }
+  },
+  "builds": {
+   "audited": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 36
+   },
+   "fix": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 35
+   }
+  },
+  "build_env": {},
+  "diff": {
+   "base": "6813a97a66c54c16a3d1a5692b45569ffae5fa22",
+   "head": "5cce66e9e956db2898d3be9d55eac02dc1e06e85",
+   "files": [
+    {
+     "path": "contracts/tokenbridge/libraries/vault/MasterVault.sol",
+     "status": "M",
+     "kind": "source",
+     "in_scope": true,
+     "functions": [
+      "MasterVault._distributePerformanceFee"
+     ],
+     "contract_level_change": false,
+     "added": 1,
+     "removed": 1
+    }
+   ],
+   "flags": [],
+   "tests_changed": []
+  },
+  "disclosures": [],
+  "ffi": null,
+  "slither": {
+   "ok": true,
+   "base_count": 26,
+   "head_count": 28,
+   "introduced": [
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|AbsYbbGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    },
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|L1WethGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    }
+   ],
+   "removed": []
+  },
+  "poc_sha256": "7df551024654c819a2e9d62cce95988c29583ea9a836856233f3d1644d84d826",
+  "poc_fix_variant": null,
+  "base": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 12,
+   "logs": []
+  },
+  "fix": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 11,
+   "logs": []
+  },
+  "status": "NOT_MITIGATED",
+  "status_reason": "fix: PoC still passes",
+  "finding_id": "M-YBB5-remove"
+ },
+ {
+  "project": "SYNTHETIC-mutants-token-bridge-ybb",
+  "audited": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
+  "replay": "61172f416713ec91e4715c1bdd1117d7dab79435",
+  "tools": "fixreview 0.1.0, forge 1.10.1, slither 0.11.3",
+  "generated": "2026-12-10T16:04:16",
+  "setup": {
+   "audited": {
+    "ok": true,
+    "summary": "cached"
+   },
+   "fix": {
+    "ok": true,
+    "summary": "nested sub-submodule clone failed (top-level pins verified)"
+   }
+  },
+  "builds": {
+   "audited": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 36
+   },
+   "fix": {
+    "ok": true,
+    "summary": "compiled",
+    "seconds": 43
+   }
+  },
+  "build_env": {},
+  "diff": {
+   "base": "6813a97a66c54c16a3d1a5692b45569ffae5fa22",
+   "head": "61172f416713ec91e4715c1bdd1117d7dab79435",
+   "files": [
+    {
+     "path": "contracts/tokenbridge/libraries/vault/MasterVault.sol",
+     "status": "M",
+     "kind": "source",
+     "in_scope": true,
+     "functions": [
+      "MasterVault._distributePerformanceFee"
+     ],
+     "contract_level_change": false,
+     "added": 1,
+     "removed": 1
+    }
+   ],
+   "flags": [],
+   "tests_changed": []
+  },
+  "disclosures": [],
+  "ffi": null,
+  "slither": {
+   "ok": true,
+   "base_count": 26,
+   "head_count": 28,
+   "introduced": [
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|AbsYbbGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "AbsYbbGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    },
+    {
+     "check": "arbitrary-send-erc20",
+     "impact": "High",
+     "confidence": "High",
+     "key": "arbitrary-send-erc20|L1WethGateway.outboundEscrowTransfer|outboundEscrowTransfer.IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)|L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)",
+     "description": "L1WethGateway.outboundEscrowTransfer(address,address,uint256) uses arbitrary from in transferFrom: IERC20(_l1Token).safeTransferFrom(_from,address(this),_amount)"
+    }
+   ],
+   "removed": []
+  },
+  "poc_sha256": "7df551024654c819a2e9d62cce95988c29583ea9a836856233f3d1644d84d826",
+  "poc_fix_variant": null,
+  "base": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 3,
+   "logs": []
+  },
+  "fix": {
+   "result": "pass",
+   "reason": "",
+   "seconds": 14,
+   "logs": []
+  },
+  "status": "NOT_MITIGATED",
+  "status_reason": "fix: PoC still passes",
+  "finding_id": "M-YBB5-weaken"
+ }
+]

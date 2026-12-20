@@ -1,0 +1,48 @@
+{
+ "builds": {
+  "6813a97a66": 50,
+  "cdbd23820e": 53
+ },
+ "checks": {
+  "cdbd23820e..6813a97a66": {
+   "coverage": {
+    "fix": [
+     250,
+     false
+    ]
+   },
+   "layout": {
+    "audited": [
+     2,
+     null
+    ],
+    "contracts": 19,
+    "fix": [
+     1,
+     null
+    ]
+   },
+   "surface": {
+    "audited": [
+     50,
+     false
+    ],
+    "fix": [
+     40,
+     false
+    ]
+   },
+   "tests": {
+    "audited": [
+     77,
+     false
+    ],
+    "fix": [
+     79,
+     false
+    ]
+   }
+  }
+ },
+ "generated": "2026-12-10T15:43:37"
+}

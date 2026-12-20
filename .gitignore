@@ -1,0 +1,63 @@
+# Private case material never belongs in this repo
+cases/demo/
+
+# Cases not in the published set
+cases/dev/bunni_v2/
+
+# Experimental property-fuzzing artefacts and unconfirmed leads
+experiments/
+*fizz*
+*_artifacts/
+*SP-13*
+*SP-19*
+*leads*
+echidna*
+medusa*
+crytic-export/
+corpus/
+
+# Benchmark data: Phase 5A/5B working data and the frozen held-out test set
+phase5a/
+phase5b/
+phase5*/
+PHASE_5*_RESULTS.md
+test_split.json
+split.json
+phase5a_cases.csv
+
+# Audit report PDFs and text extracts
+*.pdf
+_txt/
+_fc/
+_work/
+
+# Cloned client repos, worktrees, workspaces, scratch
+clones/
+_ws/
+fixreview_ws/
+worktrees/
+scratch/
+scratchpad/
+.fixreview_ready
+.fixreview_slither*.json
+.idx_*
+
+# Local tools (install them yourself; see README)
+tools/
+
+# Secrets and environment files
+.env
+.env.*
+*.key
+*.pem
+secrets*
+
+# Python / editor
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+.claude/

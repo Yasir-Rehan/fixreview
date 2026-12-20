@@ -1,0 +1,47 @@
+# fixreview v0 case manifest. DEV SET ONLY (Phase 5A split): never use in the benchmark test set.
+# Source: Trail of Bits, 2024-07-taraxa-bridge-smart-contracts-v2-securityreview.pdf (CC BY-SA 4.0).
+# reference_status is the report's published fix status; the engine never reads it.
+
+[project]
+name = "taraxa-bridge"
+repo = "https://github.com/Taraxa-project/bridge"
+clone = "${FIXREVIEW_CLONES}/Taraxa-project_bridge"
+audited = "f82dd87c7e23358c74f7dc37451ca61110b60942"
+poc_dir = "test/fixreview"
+timebox_seconds = 900
+
+# Negative controls: engine-behaviour checks, not audit findings. Expected statuses in `expect`.
+
+[[finding]]
+id = "CTRL-1-prefix"
+title = "TARA-1 PoC replayed on a commit BEFORE the fix"
+fix = "987c122"
+scope_files = ["src/connectors/ERC20LockingConnectorLogic.sol"]
+poc = "pocs/TARA1_UncheckedTransfer.t.sol"
+mitigation_reverts = ["SafeERC20FailedOperation"]
+reference_status = "expect NOT_MITIGATED"
+
+[[finding]]
+id = "CTRL-4-prefix"
+title = "TARA-4 PoC replayed on a commit BEFORE the fix"
+fix = "c905118"
+scope_files = ["src/eth/TaraClient.sol"]
+poc = "pocs/TARA4_DuplicateSignatures.t.sol"
+mitigation_reverts = ["DuplicateSignatures", "SignaturesNotSorted"]
+reference_status = "expect NOT_MITIGATED"
+
+[[finding]]
+id = "CTRL-2-invalid"
+title = "TARA-2 PoC without the edge case (cannot demonstrate the issue)"
+fix = "c905118"
+scope_files = ["src/lib/Maths.sol"]
+poc = "pocs/CTRL_TARA2_NoEdgeCase.t.sol"
+reference_status = "expect POC_INVALID"
+
+[[finding]]
+id = "CTRL-1-unlisted"
+title = "TARA-1 PoC with the mitigation revert NOT listed"
+fix = "8897359"
+scope_files = ["src/connectors/ERC20LockingConnectorLogic.sol"]
+poc = "pocs/TARA1_UncheckedTransfer.t.sol"
+reference_status = "expect REVERT_UNEXPECTED"

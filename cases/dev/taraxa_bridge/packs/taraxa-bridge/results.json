@@ -1,0 +1,4591 @@
+{
+ "findings": [
+  {
+   "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+   "base": {
+    "logs": [],
+    "reason": "",
+    "result": "pass"
+   },
+   "build_env": {},
+   "builds": {
+    "audited": {
+     "ok": true,
+     "summary": "compiled"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "compiled"
+    }
+   },
+   "diff": {
+    "base": "987c1228949f7e9094695b9c96d05c4322a46a04",
+    "files": [
+     {
+      "added": 1,
+      "contract_level_change": false,
+      "functions": [
+       "ERC20LockingConnectorLogic.applyState"
+      ],
+      "in_scope": true,
+      "kind": "source",
+      "new_ranges": [
+       [
+        26,
+        26
+       ]
+      ],
+      "path": "src/connectors/ERC20LockingConnectorLogic.sol",
+      "removed": 1,
+      "status": "M"
+     }
+    ],
+    "flags": [],
+    "head": "8897359bbd0c0cb31b8a9bd2941ad36225a2d619",
+    "tests_changed": []
+   },
+   "disclosures": [],
+   "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+   "finding_id": "TOB-TARA-1",
+   "fix": {
+    "logs": [],
+    "reason": "SafeERC20FailedOperation(0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f)",
+    "result": "fail"
+   },
+   "poc_fix_variant": null,
+   "poc_sha256": "b46b341dcdc2667afc06d6229de71bed19bb040e684449fad63eee79885ed6e6",
+   "project": "taraxa-bridge",
+   "replay": "8897359bbd0c0cb31b8a9bd2941ad36225a2d619",
+   "setup": {
+    "audited": {
+     "ok": true,
+     "summary": "cached"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "cached"
+    }
+   },
+   "slither": {
+    "base_count": 8,
+    "head_count": 6,
+    "introduced": [],
+    "ok": true,
+    "removed": [
+     {
+      "check": "unchecked-transfer",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "High",
+      "key": "unchecked-transfer|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "calls-loop",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "Low",
+      "key": "calls-loop|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     }
+    ]
+   },
+   "status": "MITIGATED",
+   "status_reason": "fix: reverts with expected mitigation error SafeERC20FailedOperation (SafeERC20FailedOperation(0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f))",
+   "tools": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64"
+  },
+  {
+   "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+   "base": {
+    "logs": [],
+    "reason": "",
+    "result": "pass"
+   },
+   "build_env": {},
+   "builds": {
+    "audited": {
+     "ok": true,
+     "summary": "compiled"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "compiled"
+    }
+   },
+   "diff": {
+    "base": "8897359bbd0c0cb31b8a9bd2941ad36225a2d619",
+    "files": [
+     {
+      "added": 3,
+      "contract_level_change": false,
+      "functions": [
+       "Maths.add"
+      ],
+      "in_scope": true,
+      "kind": "source",
+      "new_ranges": [
+       [
+        7,
+        9
+       ]
+      ],
+      "path": "src/lib/Maths.sol",
+      "removed": 0,
+      "status": "M"
+     },
+     {
+      "contract_level_change": false,
+      "functions": [],
+      "in_scope": false,
+      "kind": "test",
+      "path": "test/Math.t.sol",
+      "status": "A"
+     }
+    ],
+    "flags": [],
+    "head": "c905118c952d260a7da4b98be17711b94ea11254",
+    "tests_changed": [
+     "test/Math.t.sol"
+    ]
+   },
+   "disclosures": [],
+   "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+   "finding_id": "TOB-TARA-2",
+   "fix": {
+    "logs": [],
+    "reason": "FIXREVIEW_ASSERT: Maths.add(a, int256.min) reverts or returns a wrong value",
+    "result": "fail"
+   },
+   "poc_fix_variant": null,
+   "poc_sha256": "4e6d4f6373273256ad2d9f2f4a393579f14231ecc7afc617610b6de677005908",
+   "project": "taraxa-bridge",
+   "replay": "c905118c952d260a7da4b98be17711b94ea11254",
+   "setup": {
+    "audited": {
+     "ok": true,
+     "summary": "cached"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "cached"
+    }
+   },
+   "slither": {
+    "base_count": 8,
+    "head_count": 6,
+    "introduced": [],
+    "ok": true,
+    "removed": [
+     {
+      "check": "unchecked-transfer",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "High",
+      "key": "unchecked-transfer|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "calls-loop",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "Low",
+      "key": "calls-loop|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     }
+    ]
+   },
+   "status": "MITIGATED",
+   "status_reason": "fix: exploit assertion no longer holds (FIXREVIEW_ASSERT: Maths.add(a, int256.min) reverts or returns a wrong value)",
+   "tools": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64"
+  },
+  {
+   "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+   "base": {
+    "logs": [],
+    "reason": "",
+    "result": "pass"
+   },
+   "build_env": {},
+   "builds": {
+    "audited": {
+     "ok": true,
+     "summary": "compiled"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "compiled"
+    }
+   },
+   "diff": {
+    "base": "c905118c952d260a7da4b98be17711b94ea11254",
+    "files": [
+     {
+      "added": 2,
+      "contract_level_change": true,
+      "functions": [],
+      "in_scope": false,
+      "kind": "source",
+      "new_ranges": [
+       [
+        8,
+        9
+       ]
+      ],
+      "path": "src/errors/ClientErrors.sol",
+      "removed": 0,
+      "status": "M"
+     },
+     {
+      "added": 17,
+      "contract_level_change": true,
+      "functions": [
+       "TaraClient.getSignaturesWeight"
+      ],
+      "in_scope": true,
+      "kind": "source",
+      "new_ranges": [
+       [
+        10,
+        17
+       ],
+       [
+        140,
+        148
+       ]
+      ],
+      "path": "src/eth/TaraClient.sol",
+      "removed": 1,
+      "status": "M"
+     },
+     {
+      "contract_level_change": false,
+      "functions": [],
+      "in_scope": false,
+      "kind": "test",
+      "path": "test/TaraClient.t.sol",
+      "status": "M"
+     }
+    ],
+    "flags": [
+     [
+      "UNRELATED_FILE",
+      "src/errors/ClientErrors.sol",
+      "source file changed outside the finding's declared scope"
+     ],
+     [
+      "CONTRACT_LEVEL_CHANGE",
+      "src/eth/TaraClient.sol",
+      "change outside any function body (state variables, events, errors, imports, inheritance)"
+     ]
+    ],
+    "head": "dd5026078377212ff350a9bf0ed4519d0c880155",
+    "tests_changed": [
+     "test/TaraClient.t.sol"
+    ]
+   },
+   "disclosures": [],
+   "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+   "finding_id": "TOB-TARA-4",
+   "fix": {
+    "logs": [],
+    "reason": "DuplicateSignatures(0xF80999DCaF1cd7eE68F8b72C4e9451581A92bb56)",
+    "result": "fail"
+   },
+   "poc_fix_variant": null,
+   "poc_sha256": "77431ff2e7a411c071161c0fffd440e883addc0e1ee4e40a222c7e243741aa42",
+   "project": "taraxa-bridge",
+   "replay": "dd5026078377212ff350a9bf0ed4519d0c880155",
+   "setup": {
+    "audited": {
+     "ok": true,
+     "summary": "cached"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "cached"
+    }
+   },
+   "slither": {
+    "base_count": 8,
+    "head_count": 6,
+    "introduced": [],
+    "ok": true,
+    "removed": [
+     {
+      "check": "unchecked-transfer",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "High",
+      "key": "unchecked-transfer|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "calls-loop",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "Low",
+      "key": "calls-loop|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     }
+    ]
+   },
+   "status": "MITIGATED",
+   "status_reason": "fix: reverts with expected mitigation error DuplicateSignatures (DuplicateSignatures(0xF80999DCaF1cd7eE68F8b72C4e9451581A92bb56))",
+   "tools": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64"
+  },
+  {
+   "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+   "build_env": {},
+   "builds": {
+    "audited": {
+     "ok": true,
+     "summary": "compiled"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "compiled"
+    }
+   },
+   "diff": {
+    "base": "dd5026078377212ff350a9bf0ed4519d0c880155",
+    "files": [
+     {
+      "added": 0,
+      "contract_level_change": false,
+      "functions": [
+       "BridgeBase.registerContract"
+      ],
+      "in_scope": true,
+      "kind": "source",
+      "new_ranges": [],
+      "path": "src/lib/BridgeBase.sol",
+      "removed": 3,
+      "status": "M"
+     }
+    ],
+    "flags": [],
+    "head": "43292b0da01744b4d5c90bdc49817fe467124396",
+    "tests_changed": []
+   },
+   "disclosures": [],
+   "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+   "finding_id": "TOB-TARA-5",
+   "no_poc": true,
+   "project": "taraxa-bridge",
+   "replay": "43292b0da01744b4d5c90bdc49817fe467124396",
+   "setup": {
+    "audited": {
+     "ok": true,
+     "summary": "cached"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "cached"
+    }
+   },
+   "slither": {
+    "base_count": 8,
+    "head_count": 6,
+    "introduced": [],
+    "ok": true,
+    "removed": [
+     {
+      "check": "unchecked-transfer",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "High",
+      "key": "unchecked-transfer|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "calls-loop",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "Low",
+      "key": "calls-loop|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     }
+    ]
+   },
+   "status": "NO_POC",
+   "status_reason": "no PoC supplied",
+   "tools": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64"
+  },
+  {
+   "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+   "build_env": {},
+   "builds": {
+    "audited": {
+     "ok": true,
+     "summary": "compiled"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "compiled"
+    }
+   },
+   "diff": {
+    "base": "cc6b08fddfeebe9395bee3c27470dff140f845ee",
+    "files": [
+     {
+      "added": 3,
+      "contract_level_change": false,
+      "functions": [
+       "NativeConnectorLogic.lock"
+      ],
+      "in_scope": false,
+      "kind": "source",
+      "new_ranges": [
+       [
+        52,
+        54
+       ]
+      ],
+      "path": "src/connectors/NativeConnectorLogic.sol",
+      "removed": 1,
+      "status": "M"
+     },
+     {
+      "added": 2,
+      "contract_level_change": false,
+      "functions": [
+       "BridgeBase.applyState"
+      ],
+      "in_scope": true,
+      "kind": "source",
+      "new_ranges": [
+       [
+        187,
+        188
+       ]
+      ],
+      "path": "src/lib/BridgeBase.sol",
+      "removed": 1,
+      "status": "M"
+     }
+    ],
+    "flags": [
+     [
+      "UNRELATED_FILE",
+      "src/connectors/NativeConnectorLogic.sol",
+      "source file changed outside the finding's declared scope"
+     ]
+    ],
+    "head": "df9e7f3303f59b0fb62938980754db890830283d",
+    "tests_changed": []
+   },
+   "disclosures": [],
+   "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+   "finding_id": "TOB-TARA-6",
+   "no_poc": true,
+   "project": "taraxa-bridge",
+   "replay": "df9e7f3303f59b0fb62938980754db890830283d",
+   "setup": {
+    "audited": {
+     "ok": true,
+     "summary": "cached"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "cached"
+    }
+   },
+   "slither": {
+    "base_count": 8,
+    "head_count": 6,
+    "introduced": [
+     {
+      "check": "reentrancy-events",
+      "confidence": "Medium",
+      "description": "Reentrancy in NativeConnectorLogic.lock(uint256):\n\tExternal calls:\n\t- state.addAmount(msg.sender,amount)\n\t- (success,None) = msg.sender.call{value: lockingValue - amount}()\n\tExternal calls sending eth:\n\t- (success,None) = msg.sender.call{value: lockingValue - amount}()\n\tEvent emitted after the call(s):\n\t- Locked(msg.sender,amount)",
+      "impact": "Low",
+      "key": "reentrancy-events|NativeConnectorLogic.lock|lock.(success,None) = msg.sender.call{value: lockingValue - amount}()|lock.Locked(msg.sender,amount)|lock.state.addAmount(msg.sender,amount)|Reentrancy in NativeConnectorLogic.lock(uint256): External calls: - state.addAmount(msg.sender,amount) - (success,None) = msg.sender.call{value: lockingValue - amount}() External calls sending eth: - (success,None) = msg.sender.call{value: lockingValue - amount}() Event emitted after the call(s): - "
+     }
+    ],
+    "ok": true,
+    "removed": [
+     {
+      "check": "unchecked-transfer",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "High",
+      "key": "unchecked-transfer|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "calls-loop",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "Low",
+      "key": "calls-loop|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "reentrancy-events",
+      "confidence": "Medium",
+      "description": "Reentrancy in NativeConnectorLogic.lock():\n\tExternal calls:\n\t- state.addAmount(msg.sender,lockingValue)\n\tEvent emitted after the call(s):\n\t- Locked(msg.sender,lockingValue)",
+      "impact": "Low",
+      "key": "reentrancy-events|NativeConnectorLogic.lock|lock.Locked(msg.sender,lockingValue)|lock.state.addAmount(msg.sender,lockingValue)|Reentrancy in NativeConnectorLogic.lock(): External calls: - state.addAmount(msg.sender,lockingValue) Event emitted after the call(s): - Locked(msg.sender,lockingValue)"
+     }
+    ]
+   },
+   "status": "NO_POC",
+   "status_reason": "no PoC supplied",
+   "tools": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64"
+  },
+  {
+   "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+   "base": {
+    "logs": [],
+    "reason": "",
+    "result": "pass"
+   },
+   "build_env": {},
+   "builds": {
+    "audited": {
+     "ok": true,
+     "summary": "compiled"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "compiled"
+    }
+   },
+   "diff": {
+    "base": "7580b014261207eef0f75d3dd7c251f5e32e1f02",
+    "files": [
+     {
+      "added": 13,
+      "contract_level_change": false,
+      "functions": [
+       "NativeConnectorLogic.lock"
+      ],
+      "in_scope": true,
+      "kind": "source",
+      "new_ranges": [
+       [
+        37,
+        37
+       ],
+       [
+        43,
+        43
+       ],
+       [
+        52,
+        62
+       ]
+      ],
+      "path": "src/connectors/NativeConnectorLogic.sol",
+      "removed": 4,
+      "status": "M"
+     },
+     {
+      "contract_level_change": false,
+      "functions": [],
+      "in_scope": false,
+      "kind": "test",
+      "path": "test/ConnectorAccess.t.sol",
+      "status": "M"
+     },
+     {
+      "contract_level_change": false,
+      "functions": [],
+      "in_scope": false,
+      "kind": "test",
+      "path": "test/CustomTokenTransfers.t.sol",
+      "status": "M"
+     },
+     {
+      "contract_level_change": false,
+      "functions": [],
+      "in_scope": false,
+      "kind": "test",
+      "path": "test/Fees.t.sol",
+      "status": "M"
+     },
+     {
+      "contract_level_change": false,
+      "functions": [],
+      "in_scope": false,
+      "kind": "test",
+      "path": "test/OneSidedTokenRegistration.t.sol",
+      "status": "M"
+     },
+     {
+      "contract_level_change": false,
+      "functions": [],
+      "in_scope": false,
+      "kind": "test",
+      "path": "test/StateTransfers.t.sol",
+      "status": "M"
+     }
+    ],
+    "flags": [],
+    "head": "cc6b08fddfeebe9395bee3c27470dff140f845ee",
+    "tests_changed": [
+     "test/ConnectorAccess.t.sol",
+     "test/CustomTokenTransfers.t.sol",
+     "test/Fees.t.sol",
+     "test/OneSidedTokenRegistration.t.sol",
+     "test/StateTransfers.t.sol"
+    ]
+   },
+   "disclosures": [],
+   "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+   "finding_id": "TOB-TARA-7",
+   "fix": {
+    "reason": "Error: Compiler run failed: | Error (6160): Wrong argument count for function call: 0 arguments given but expected 1.",
+    "result": "compile_error"
+   },
+   "poc_fix_variant": null,
+   "poc_sha256": "9f9f46be7bb561b13a811857d33bd7f12589279d1d4923cdf80bc1cf1bdd2ded",
+   "project": "taraxa-bridge",
+   "replay": "cc6b08fddfeebe9395bee3c27470dff140f845ee",
+   "setup": {
+    "audited": {
+     "ok": true,
+     "summary": "cached"
+    },
+    "fix": {
+     "ok": true,
+     "summary": "cached"
+    }
+   },
+   "slither": {
+    "base_count": 8,
+    "head_count": 6,
+    "introduced": [
+     {
+      "check": "reentrancy-events",
+      "confidence": "Medium",
+      "description": "Reentrancy in NativeConnectorLogic.lock(uint256):\n\tExternal calls:\n\t- (success,None) = msg.sender.call{value: lockingValue - amount}()\n\t- state.addAmount(msg.sender,amount)\n\tExternal calls sending eth:\n\t- (success,None) = msg.sender.call{value: lockingValue - amount}()\n\tEvent emitted after the call(s):\n\t- Locked(msg.sender,amount)",
+      "impact": "Low",
+      "key": "reentrancy-events|NativeConnectorLogic.lock|lock.(success,None) = msg.sender.call{value: lockingValue - amount}()|lock.Locked(msg.sender,amount)|lock.state.addAmount(msg.sender,amount)|Reentrancy in NativeConnectorLogic.lock(uint256): External calls: - (success,None) = msg.sender.call{value: lockingValue - amount}() - state.addAmount(msg.sender,amount) External calls sending eth: - (success,None) = msg.sender.call{value: lockingValue - amount}() Event emitted after the call(s): - "
+     }
+    ],
+    "ok": true,
+    "removed": [
+     {
+      "check": "unchecked-transfer",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "High",
+      "key": "unchecked-transfer|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) ignores return value by IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "calls-loop",
+      "confidence": "Medium",
+      "description": "ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)",
+      "impact": "Low",
+      "key": "calls-loop|ERC20LockingConnectorLogic.applyState|applyState.IERC20(token).transfer(transfers[i].account,transfers[i].amount)|ERC20LockingConnectorLogic.applyState(bytes) has external calls inside a loop: IERC20(token).transfer(transfers[i].account,transfers[i].amount)"
+     },
+     {
+      "check": "reentrancy-events",
+      "confidence": "Medium",
+      "description": "Reentrancy in NativeConnectorLogic.lock():\n\tExternal calls:\n\t- state.addAmount(msg.sender,lockingValue)\n\tEvent emitted after the call(s):\n\t- Locked(msg.sender,lockingValue)",
+      "impact": "Low",
+      "key": "reentrancy-events|NativeConnectorLogic.lock|lock.Locked(msg.sender,lockingValue)|lock.state.addAmount(msg.sender,lockingValue)|Reentrancy in NativeConnectorLogic.lock(): External calls: - state.addAmount(msg.sender,lockingValue) Event emitted after the call(s): - Locked(msg.sender,lockingValue)"
+     }
+    ]
+   },
+   "status": "POC_NEEDS_UPDATE",
+   "status_reason": "fix: compile_error: Error: Compiler run failed: | Error (6160): Wrong argument count for function call: 0 arguments given but expected 1.",
+   "tools": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64"
+  }
+ ],
+ "fixreview": "0.2.0",
+ "impact": {
+  "commits": {
+   "43292b0da01744b4d5c90bdc49817fe467124396": {
+    "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+    "forge_config": {
+     "evm_version": "berlin",
+     "ffi": false,
+     "isolate": true,
+     "libs": [
+      "lib"
+     ],
+     "optimizer": true,
+     "optimizer_runs": 200,
+     "out": "out",
+     "solc": "0.8.24",
+     "src": "src",
+     "test": "test",
+     "via_ir": false
+    }
+   },
+   "8897359bbd0c0cb31b8a9bd2941ad36225a2d619": {
+    "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+    "forge_config": {
+     "evm_version": "berlin",
+     "ffi": false,
+     "isolate": true,
+     "libs": [
+      "lib"
+     ],
+     "optimizer": true,
+     "optimizer_runs": 200,
+     "out": "out",
+     "solc": "0.8.24",
+     "src": "src",
+     "test": "test",
+     "via_ir": false
+    }
+   },
+   "c905118c952d260a7da4b98be17711b94ea11254": {
+    "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+    "forge_config": {
+     "evm_version": "berlin",
+     "ffi": false,
+     "isolate": true,
+     "libs": [
+      "lib"
+     ],
+     "optimizer": true,
+     "optimizer_runs": 200,
+     "out": "out",
+     "solc": "0.8.24",
+     "src": "src",
+     "test": "test",
+     "via_ir": false
+    }
+   },
+   "cc6b08fddfeebe9395bee3c27470dff140f845ee": {
+    "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+    "forge_config": {
+     "evm_version": "berlin",
+     "ffi": false,
+     "isolate": true,
+     "libs": [
+      "lib"
+     ],
+     "optimizer": true,
+     "optimizer_runs": 200,
+     "out": "out",
+     "solc": "0.8.24",
+     "src": "src",
+     "test": "test",
+     "via_ir": false
+    }
+   },
+   "dd5026078377212ff350a9bf0ed4519d0c880155": {
+    "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+    "forge_config": {
+     "evm_version": "berlin",
+     "ffi": false,
+     "isolate": true,
+     "libs": [
+      "lib"
+     ],
+     "optimizer": true,
+     "optimizer_runs": 200,
+     "out": "out",
+     "solc": "0.8.24",
+     "src": "src",
+     "test": "test",
+     "via_ir": false
+    }
+   },
+   "df9e7f3303f59b0fb62938980754db890830283d": {
+    "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+    "forge_config": {
+     "evm_version": "berlin",
+     "ffi": false,
+     "isolate": true,
+     "libs": [
+      "lib"
+     ],
+     "optimizer": true,
+     "optimizer_runs": 200,
+     "out": "out",
+     "solc": "0.8.24",
+     "src": "src",
+     "test": "test",
+     "via_ir": false
+    }
+   },
+   "f82dd87c7e23358c74f7dc37451ca61110b60942": {
+    "ffi": "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+    "forge_config": {
+     "evm_version": "berlin",
+     "ffi": false,
+     "isolate": true,
+     "libs": [
+      "lib"
+     ],
+     "optimizer": true,
+     "optimizer_runs": 200,
+     "out": "out",
+     "solc": "0.8.24",
+     "src": "src",
+     "test": "test",
+     "via_ir": false
+    }
+   }
+  },
+  "overrides": [
+   "FFI: off. The repo's foundry.toml sets ffi = true; fixreview set ffi = false in its workspace copy (forge ignores FOUNDRY_FFI in the environment) and `forge config` confirms ffi = false. Tests that need ffi fail at both commits.",
+   "Network: the test suite and coverage ran with HTTP(S)_PROXY pointing at a closed local port and RPC environment variables blanked, so fork tests cannot reach any chain; they fail at both commits.",
+   "Fuzz seed fixed to 0x1 for the test suite and coverage (repeatable fuzz and invariant runs)."
+  ],
+  "pairs": [
+   {
+    "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+    "coverage": {
+     "findings": {
+      "TOB-TARA-1": {
+       "files": [
+        {
+         "changed": 1,
+         "covered": 0,
+         "executable": 1,
+         "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+         "in_scope": true,
+         "note": "",
+         "uncovered": 1,
+         "uncovered_ranges": [
+          [
+           26,
+           26
+          ]
+         ]
+        }
+       ],
+       "totals": {
+        "changed": 1,
+        "covered": 0,
+        "executable": 1,
+        "files_without_data": 0,
+        "uncovered": 1
+       }
+      }
+     },
+     "state": "OK",
+     "tests_failed_during_coverage": true
+    },
+    "findings": [
+     "TOB-TARA-1"
+    ],
+    "fix": "8897359bbd0c0cb31b8a9bd2941ad36225a2d619",
+    "layout": {
+     "changed_files": [
+      "src/connectors/ERC20LockingConnectorLogic.sol",
+      "src/connectors/TokenConnectorLogic.sol",
+      "src/lib/BridgeBase.sol",
+      "src/tara/EthClient.sol"
+     ],
+     "contracts": [
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20LockingConnector.sol:ERC20LockingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20MintingConnector.sol:ERC20MintingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/NativeConnector.sol:NativeConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/EthBridge.sol:EthBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/EthClient.sol:EthClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/TaraBridge.sol:TaraBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      }
+     ],
+     "note": "",
+     "state": "OK"
+    },
+    "surface": {
+     "changes": [
+      {
+       "access_control": false,
+       "change": "external_call_added",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).safeTransfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [
+        "TOB-TARA-1"
+       ],
+       "function": "applyState(bytes)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_removed",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).transfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [
+        "TOB-TARA-1"
+       ],
+       "function": "applyState(bytes)"
+      }
+     ],
+     "state": "OK",
+     "warnings": []
+    },
+    "tests": {
+     "counts": {
+      "FAIL->FAIL": 53,
+      "FAIL->PASS": 0,
+      "PASS->FAIL": 0,
+      "PASS->PASS": 1,
+      "SKIPPED": 0,
+      "added": 0,
+      "added_failing": 0,
+      "not_run_audited": 53,
+      "not_run_fix": 53,
+      "removed": 0,
+      "renamed": 0,
+      "total_audited": 54,
+      "total_fix": 54
+     },
+     "listed_not_run": [
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Plain_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_LockingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_MintingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_NativeConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorRegistrationTest.t.sol:ConnectorRegistrationTest.test_revertOnDuplicateConnectorRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_multipleContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_returnToTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProof"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProofFail"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_failOnIncorrectEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_merkleRoot"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_multipleProofs"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_Revert_delist_Relayer_on_insufficient_settlement_fees"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_hundredTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_oneTransfer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_finalizeEpoch_toEth_BridgeDoesNotHaveEnoughEth_DoesNotGivePayout_To_Relayer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_DiffAddresses_DoubleLocksInSameEpoch_Should_Settle_Twice"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_SameAddress_DoubleLocksInSameEpoch_Should_Settle_OnlyOnce"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Revert_returnToTara_claimFails_on_onesidedRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Single_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_multipleOnesidedContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_registerMoreTokens"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_testTransferThresholds"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedState"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_not_enough_blocks_passed"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_zero_value"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_without_settlement_fee"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_benchmark_singlebridge_Epoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_emptyEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_futureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_multipleTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_acceptBatch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockAccept"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockEncodeDecode"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_decodeRecover"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_epochCheck"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_pillarVoteSerialization"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongPrevHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBlockWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_revertOnFutureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_signatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_voteHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_weightChanges"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_acceptPrNetBlocks"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_notAcceptChangedBlock"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_Revert_ConnectorRegistration_Not_By_Owner"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_ethBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_taraBridge"
+      },
+      {
+       "audited": "PASS",
+       "category": "PASS->PASS",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/StorageProof.t.sol:StorageOracleTest.test_verifyStorageProof"
+      }
+     ],
+     "state": "OK"
+    }
+   },
+   {
+    "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+    "coverage": {
+     "findings": {
+      "TOB-TARA-2": {
+       "files": [
+        {
+         "changed": 3,
+         "covered": 2,
+         "executable": 2,
+         "file": "src/lib/Maths.sol",
+         "in_scope": true,
+         "note": "",
+         "uncovered": 0,
+         "uncovered_ranges": []
+        }
+       ],
+       "totals": {
+        "changed": 3,
+        "covered": 2,
+        "executable": 2,
+        "files_without_data": 0,
+        "uncovered": 0
+       }
+      }
+     },
+     "state": "OK",
+     "tests_failed_during_coverage": true
+    },
+    "findings": [
+     "TOB-TARA-2"
+    ],
+    "fix": "c905118c952d260a7da4b98be17711b94ea11254",
+    "layout": {
+     "changed_files": [
+      "src/connectors/ERC20LockingConnectorLogic.sol",
+      "src/connectors/TokenConnectorLogic.sol",
+      "src/lib/BridgeBase.sol",
+      "src/lib/Maths.sol",
+      "src/tara/EthClient.sol"
+     ],
+     "contracts": [
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20LockingConnector.sol:ERC20LockingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20MintingConnector.sol:ERC20MintingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/NativeConnector.sol:NativeConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/EthBridge.sol:EthBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/TaraClient.sol:TaraClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 9
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/EthClient.sol:EthClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/TaraBridge.sol:TaraBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      }
+     ],
+     "note": "",
+     "state": "OK"
+    },
+    "surface": {
+     "changes": [
+      {
+       "access_control": false,
+       "change": "external_call_added",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).safeTransfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_removed",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).transfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      }
+     ],
+     "state": "OK",
+     "warnings": []
+    },
+    "tests": {
+     "counts": {
+      "FAIL->FAIL": 53,
+      "FAIL->PASS": 0,
+      "PASS->FAIL": 0,
+      "PASS->PASS": 1,
+      "SKIPPED": 0,
+      "added": 4,
+      "added_failing": 2,
+      "not_run_audited": 53,
+      "not_run_fix": 53,
+      "removed": 0,
+      "renamed": 0,
+      "total_audited": 54,
+      "total_fix": 58
+     },
+     "listed_not_run": [
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Plain_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_LockingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_MintingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_NativeConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorRegistrationTest.t.sol:ConnectorRegistrationTest.test_revertOnDuplicateConnectorRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_multipleContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_returnToTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProof"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProofFail"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_failOnIncorrectEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_merkleRoot"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_multipleProofs"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_Revert_delist_Relayer_on_insufficient_settlement_fees"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_hundredTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_oneTransfer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_finalizeEpoch_toEth_BridgeDoesNotHaveEnoughEth_DoesNotGivePayout_To_Relayer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_DiffAddresses_DoubleLocksInSameEpoch_Should_Settle_Twice"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_SameAddress_DoubleLocksInSameEpoch_Should_Settle_OnlyOnce"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Revert_returnToTara_claimFails_on_onesidedRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Single_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_multipleOnesidedContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_registerMoreTokens"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_testTransferThresholds"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedState"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_not_enough_blocks_passed"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_zero_value"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_without_settlement_fee"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_benchmark_singlebridge_Epoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_emptyEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_futureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_multipleTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_acceptBatch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockAccept"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockEncodeDecode"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_decodeRecover"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_epochCheck"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_pillarVoteSerialization"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongPrevHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBlockWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_revertOnFutureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_signatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_voteHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_weightChanges"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_acceptPrNetBlocks"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_notAcceptChangedBlock"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_Revert_ConnectorRegistration_Not_By_Owner"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_ethBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_taraBridge"
+      },
+      {
+       "audited": "PASS",
+       "category": "PASS->PASS",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/StorageProof.t.sol:StorageOracleTest.test_verifyStorageProof"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_basicMaths"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnOverflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnUnderflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_minMax"
+      }
+     ],
+     "state": "OK"
+    }
+   },
+   {
+    "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+    "coverage": {
+     "findings": {
+      "TOB-TARA-4": {
+       "files": [
+        {
+         "changed": 2,
+         "covered": null,
+         "executable": null,
+         "file": "src/errors/ClientErrors.sol",
+         "in_scope": false,
+         "note": "no coverage data for this file (not compiled into any tested contract, or excluded)",
+         "uncovered": null,
+         "uncovered_ranges": []
+        },
+        {
+         "changed": 17,
+         "covered": 0,
+         "executable": 6,
+         "file": "src/eth/TaraClient.sol",
+         "in_scope": true,
+         "note": "",
+         "uncovered": 6,
+         "uncovered_ranges": [
+          [
+           140,
+           146
+          ]
+         ]
+        }
+       ],
+       "totals": {
+        "changed": 19,
+        "covered": 0,
+        "executable": 6,
+        "files_without_data": 1,
+        "uncovered": 6
+       }
+      }
+     },
+     "state": "OK",
+     "tests_failed_during_coverage": true
+    },
+    "findings": [
+     "TOB-TARA-4"
+    ],
+    "fix": "dd5026078377212ff350a9bf0ed4519d0c880155",
+    "layout": {
+     "changed_files": [
+      "src/connectors/ERC20LockingConnectorLogic.sol",
+      "src/connectors/TokenConnectorLogic.sol",
+      "src/errors/ClientErrors.sol",
+      "src/eth/TaraClient.sol",
+      "src/lib/BridgeBase.sol",
+      "src/lib/Maths.sol",
+      "src/tara/EthClient.sol"
+     ],
+     "contracts": [
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20LockingConnector.sol:ERC20LockingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20MintingConnector.sol:ERC20MintingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/NativeConnector.sol:NativeConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/EthBridge.sol:EthBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/TaraClient.sol:TaraClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 9
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/EthClient.sol:EthClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/TaraBridge.sol:TaraBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      }
+     ],
+     "note": "",
+     "state": "OK"
+    },
+    "surface": {
+     "changes": [
+      {
+       "access_control": false,
+       "change": "external_call_added",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).safeTransfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_removed",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).transfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      }
+     ],
+     "state": "OK",
+     "warnings": []
+    },
+    "tests": {
+     "counts": {
+      "FAIL->FAIL": 53,
+      "FAIL->PASS": 0,
+      "PASS->FAIL": 0,
+      "PASS->PASS": 1,
+      "SKIPPED": 0,
+      "added": 6,
+      "added_failing": 4,
+      "not_run_audited": 53,
+      "not_run_fix": 55,
+      "removed": 0,
+      "renamed": 0,
+      "total_audited": 54,
+      "total_fix": 60
+     },
+     "listed_not_run": [
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Plain_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_LockingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_MintingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_NativeConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorRegistrationTest.t.sol:ConnectorRegistrationTest.test_revertOnDuplicateConnectorRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_multipleContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_returnToTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProof"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProofFail"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_failOnIncorrectEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_merkleRoot"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_multipleProofs"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_Revert_delist_Relayer_on_insufficient_settlement_fees"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_hundredTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_oneTransfer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_finalizeEpoch_toEth_BridgeDoesNotHaveEnoughEth_DoesNotGivePayout_To_Relayer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_DiffAddresses_DoubleLocksInSameEpoch_Should_Settle_Twice"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_SameAddress_DoubleLocksInSameEpoch_Should_Settle_OnlyOnce"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Revert_returnToTara_claimFails_on_onesidedRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Single_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_multipleOnesidedContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_registerMoreTokens"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_testTransferThresholds"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedState"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_not_enough_blocks_passed"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_zero_value"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_without_settlement_fee"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_benchmark_singlebridge_Epoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_emptyEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_futureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_multipleTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_acceptBatch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockAccept"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockEncodeDecode"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_decodeRecover"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_epochCheck"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_pillarVoteSerialization"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongPrevHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBlockWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_revertOnFutureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_signatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_voteHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_weightChanges"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_acceptPrNetBlocks"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_notAcceptChangedBlock"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_Revert_ConnectorRegistration_Not_By_Owner"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_ethBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_taraBridge"
+      },
+      {
+       "audited": "PASS",
+       "category": "PASS->PASS",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/StorageProof.t.sol:StorageOracleTest.test_verifyStorageProof"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_basicMaths"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnOverflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnUnderflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_minMax"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_DuplicateSignatures"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_SignaturesNotSorted"
+      }
+     ],
+     "state": "OK"
+    }
+   },
+   {
+    "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+    "coverage": {
+     "findings": {
+      "TOB-TARA-5": {
+       "files": [],
+       "totals": {
+        "changed": 0,
+        "covered": 0,
+        "executable": 0,
+        "files_without_data": 0,
+        "uncovered": 0
+       }
+      }
+     },
+     "state": "OK",
+     "tests_failed_during_coverage": true
+    },
+    "findings": [
+     "TOB-TARA-5"
+    ],
+    "fix": "43292b0da01744b4d5c90bdc49817fe467124396",
+    "layout": {
+     "changed_files": [
+      "src/connectors/ERC20LockingConnectorLogic.sol",
+      "src/connectors/TokenConnectorLogic.sol",
+      "src/errors/ClientErrors.sol",
+      "src/eth/TaraClient.sol",
+      "src/lib/BridgeBase.sol",
+      "src/lib/Maths.sol",
+      "src/tara/EthClient.sol"
+     ],
+     "contracts": [
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20LockingConnector.sol:ERC20LockingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20MintingConnector.sol:ERC20MintingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/NativeConnector.sol:NativeConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/EthBridge.sol:EthBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/TaraClient.sol:TaraClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 9
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/EthClient.sol:EthClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/TaraBridge.sol:TaraBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      }
+     ],
+     "note": "",
+     "state": "OK"
+    },
+    "surface": {
+     "changes": [
+      {
+       "access_control": false,
+       "change": "external_call_added",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).safeTransfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_removed",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).transfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      }
+     ],
+     "state": "OK",
+     "warnings": []
+    },
+    "tests": {
+     "counts": {
+      "FAIL->FAIL": 53,
+      "FAIL->PASS": 0,
+      "PASS->FAIL": 0,
+      "PASS->PASS": 1,
+      "SKIPPED": 0,
+      "added": 6,
+      "added_failing": 4,
+      "not_run_audited": 53,
+      "not_run_fix": 55,
+      "removed": 0,
+      "renamed": 0,
+      "total_audited": 54,
+      "total_fix": 60
+     },
+     "listed_not_run": [
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Plain_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_LockingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_MintingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_NativeConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorRegistrationTest.t.sol:ConnectorRegistrationTest.test_revertOnDuplicateConnectorRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_multipleContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_returnToTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProof"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProofFail"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_failOnIncorrectEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_merkleRoot"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_multipleProofs"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_Revert_delist_Relayer_on_insufficient_settlement_fees"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_hundredTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_oneTransfer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_finalizeEpoch_toEth_BridgeDoesNotHaveEnoughEth_DoesNotGivePayout_To_Relayer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_DiffAddresses_DoubleLocksInSameEpoch_Should_Settle_Twice"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_SameAddress_DoubleLocksInSameEpoch_Should_Settle_OnlyOnce"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Revert_returnToTara_claimFails_on_onesidedRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Single_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_multipleOnesidedContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_registerMoreTokens"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_testTransferThresholds"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedState"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_not_enough_blocks_passed"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_zero_value"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_without_settlement_fee"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_benchmark_singlebridge_Epoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_emptyEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_futureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_multipleTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_acceptBatch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockAccept"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockEncodeDecode"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_decodeRecover"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_epochCheck"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_pillarVoteSerialization"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongPrevHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBlockWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_revertOnFutureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_signatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_voteHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_weightChanges"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_acceptPrNetBlocks"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_notAcceptChangedBlock"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_Revert_ConnectorRegistration_Not_By_Owner"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_ethBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_taraBridge"
+      },
+      {
+       "audited": "PASS",
+       "category": "PASS->PASS",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/StorageProof.t.sol:StorageOracleTest.test_verifyStorageProof"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_basicMaths"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnOverflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnUnderflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_minMax"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_DuplicateSignatures"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_SignaturesNotSorted"
+      }
+     ],
+     "state": "OK"
+    }
+   },
+   {
+    "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+    "coverage": {
+     "findings": {
+      "TOB-TARA-6": {
+       "files": [
+        {
+         "changed": 3,
+         "covered": 0,
+         "executable": 1,
+         "file": "src/connectors/NativeConnectorLogic.sol",
+         "in_scope": false,
+         "note": "",
+         "uncovered": 1,
+         "uncovered_ranges": [
+          [
+           53,
+           53
+          ]
+         ]
+        },
+        {
+         "changed": 2,
+         "covered": 0,
+         "executable": 1,
+         "file": "src/lib/BridgeBase.sol",
+         "in_scope": true,
+         "note": "",
+         "uncovered": 1,
+         "uncovered_ranges": [
+          [
+           188,
+           188
+          ]
+         ]
+        }
+       ],
+       "totals": {
+        "changed": 5,
+        "covered": 0,
+        "executable": 2,
+        "files_without_data": 0,
+        "uncovered": 2
+       }
+      }
+     },
+     "state": "OK",
+     "tests_failed_during_coverage": true
+    },
+    "findings": [
+     "TOB-TARA-6"
+    ],
+    "fix": "df9e7f3303f59b0fb62938980754db890830283d",
+    "layout": {
+     "changed_files": [
+      "src/connectors/ERC20LockingConnectorLogic.sol",
+      "src/connectors/NativeConnectorLogic.sol",
+      "src/connectors/TokenConnectorLogic.sol",
+      "src/errors/ClientErrors.sol",
+      "src/eth/TaraClient.sol",
+      "src/lib/BridgeBase.sol",
+      "src/lib/Maths.sol",
+      "src/tara/EthClient.sol"
+     ],
+     "contracts": [
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20LockingConnector.sol:ERC20LockingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20MintingConnector.sol:ERC20MintingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/NativeConnector.sol:NativeConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/EthBridge.sol:EthBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/TaraClient.sol:TaraClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 9
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/EthClient.sol:EthClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/TaraBridge.sol:TaraBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      }
+     ],
+     "note": "",
+     "state": "OK"
+    },
+    "surface": {
+     "changes": [
+      {
+       "access_control": false,
+       "change": "signature_changed",
+       "contract": "NativeConnectorLogic",
+       "contracts": [
+        "NativeConnector"
+       ],
+       "detail": "lock() -> lock(uint256)",
+       "file": "src/connectors/NativeConnectorLogic.sol",
+       "findings": [],
+       "function": "lock(uint256)"
+      },
+      {
+       "access_control": false,
+       "change": "low_level_call_added",
+       "contract": "NativeConnectorLogic",
+       "contracts": [
+        "NativeConnector"
+       ],
+       "detail": "msg.sender.call{value}",
+       "file": "src/connectors/NativeConnectorLogic.sol",
+       "findings": [],
+       "function": "lock(uint256)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_added",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).safeTransfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_removed",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).transfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      }
+     ],
+     "state": "OK",
+     "warnings": []
+    },
+    "tests": {
+     "counts": {
+      "FAIL->FAIL": 53,
+      "FAIL->PASS": 0,
+      "PASS->FAIL": 0,
+      "PASS->PASS": 1,
+      "SKIPPED": 0,
+      "added": 6,
+      "added_failing": 4,
+      "not_run_audited": 53,
+      "not_run_fix": 55,
+      "removed": 0,
+      "renamed": 0,
+      "total_audited": 54,
+      "total_fix": 60
+     },
+     "listed_not_run": [
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Plain_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_LockingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_MintingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_NativeConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorRegistrationTest.t.sol:ConnectorRegistrationTest.test_revertOnDuplicateConnectorRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_multipleContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_returnToTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProof"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProofFail"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_failOnIncorrectEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_merkleRoot"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_multipleProofs"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_Revert_delist_Relayer_on_insufficient_settlement_fees"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_hundredTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_oneTransfer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_finalizeEpoch_toEth_BridgeDoesNotHaveEnoughEth_DoesNotGivePayout_To_Relayer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_DiffAddresses_DoubleLocksInSameEpoch_Should_Settle_Twice"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_SameAddress_DoubleLocksInSameEpoch_Should_Settle_OnlyOnce"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Revert_returnToTara_claimFails_on_onesidedRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Single_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_multipleOnesidedContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_registerMoreTokens"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_testTransferThresholds"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedState"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_not_enough_blocks_passed"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_zero_value"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_without_settlement_fee"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_benchmark_singlebridge_Epoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_emptyEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_futureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_multipleTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_acceptBatch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockAccept"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockEncodeDecode"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_decodeRecover"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_epochCheck"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_pillarVoteSerialization"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongPrevHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBlockWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_revertOnFutureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_signatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_voteHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_weightChanges"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_acceptPrNetBlocks"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_notAcceptChangedBlock"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_Revert_ConnectorRegistration_Not_By_Owner"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_ethBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_taraBridge"
+      },
+      {
+       "audited": "PASS",
+       "category": "PASS->PASS",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/StorageProof.t.sol:StorageOracleTest.test_verifyStorageProof"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_basicMaths"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnOverflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnUnderflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_minMax"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_DuplicateSignatures"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_SignaturesNotSorted"
+      }
+     ],
+     "state": "OK"
+    }
+   },
+   {
+    "audited": "f82dd87c7e23358c74f7dc37451ca61110b60942",
+    "coverage": {
+     "findings": {
+      "TOB-TARA-7": {
+       "files": [
+        {
+         "changed": 13,
+         "covered": 0,
+         "executable": 10,
+         "file": "src/connectors/NativeConnectorLogic.sol",
+         "in_scope": true,
+         "note": "",
+         "uncovered": 10,
+         "uncovered_ranges": [
+          [
+           37,
+           37
+          ],
+          [
+           43,
+           43
+          ],
+          [
+           52,
+           62
+          ]
+         ]
+        }
+       ],
+       "totals": {
+        "changed": 13,
+        "covered": 0,
+        "executable": 10,
+        "files_without_data": 0,
+        "uncovered": 10
+       }
+      }
+     },
+     "state": "OK",
+     "tests_failed_during_coverage": true
+    },
+    "findings": [
+     "TOB-TARA-7"
+    ],
+    "fix": "cc6b08fddfeebe9395bee3c27470dff140f845ee",
+    "layout": {
+     "changed_files": [
+      "src/connectors/ERC20LockingConnectorLogic.sol",
+      "src/connectors/NativeConnectorLogic.sol",
+      "src/connectors/TokenConnectorLogic.sol",
+      "src/errors/ClientErrors.sol",
+      "src/eth/TaraClient.sol",
+      "src/lib/BridgeBase.sol",
+      "src/lib/Maths.sol",
+      "src/tara/EthClient.sol"
+     ],
+     "contracts": [
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20LockingConnector.sol:ERC20LockingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/ERC20MintingConnector.sol:ERC20MintingConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/connectors/NativeConnector.sol:NativeConnector",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/EthBridge.sol:EthBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      },
+      {
+       "changes": [],
+       "contract": "src/eth/TaraClient.sol:TaraClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 9
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/EthClient.sol:EthClient",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 10
+      },
+      {
+       "changes": [],
+       "contract": "src/tara/TaraBridge.sol:TaraBridge",
+       "state": "OK",
+       "upgradeable": [
+        "ERC1967Utils",
+        "Initializable",
+        "UUPSUpgradeable",
+        "ERC-7201 namespaced storage"
+       ],
+       "variables": 16
+      }
+     ],
+     "note": "",
+     "state": "OK"
+    },
+    "surface": {
+     "changes": [
+      {
+       "access_control": false,
+       "change": "signature_changed",
+       "contract": "NativeConnectorLogic",
+       "contracts": [
+        "NativeConnector"
+       ],
+       "detail": "lock() -> lock(uint256)",
+       "file": "src/connectors/NativeConnectorLogic.sol",
+       "findings": [
+        "TOB-TARA-7"
+       ],
+       "function": "lock(uint256)"
+      },
+      {
+       "access_control": false,
+       "change": "low_level_call_added",
+       "contract": "NativeConnectorLogic",
+       "contracts": [
+        "NativeConnector"
+       ],
+       "detail": "msg.sender.call{value}",
+       "file": "src/connectors/NativeConnectorLogic.sol",
+       "findings": [
+        "TOB-TARA-7"
+       ],
+       "function": "lock(uint256)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_added",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).safeTransfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      },
+      {
+       "access_control": false,
+       "change": "external_call_removed",
+       "contract": "ERC20LockingConnectorLogic",
+       "contracts": [
+        "ERC20LockingConnector"
+       ],
+       "detail": "IERC20(token).transfer",
+       "file": "src/connectors/ERC20LockingConnectorLogic.sol",
+       "findings": [],
+       "function": "applyState(bytes)"
+      }
+     ],
+     "state": "OK",
+     "warnings": []
+    },
+    "tests": {
+     "counts": {
+      "FAIL->FAIL": 53,
+      "FAIL->PASS": 0,
+      "PASS->FAIL": 0,
+      "PASS->PASS": 1,
+      "SKIPPED": 0,
+      "added": 6,
+      "added_failing": 4,
+      "not_run_audited": 53,
+      "not_run_fix": 55,
+      "removed": 0,
+      "renamed": 0,
+      "total_audited": 54,
+      "total_fix": 60
+     },
+     "listed_not_run": [
+      0,
+      0
+     ],
+     "rows": [
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Plain_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_LockingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_MintingConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorAccess.t.sol:ConnectorAccessLevelTest.test_Revert_NativeConnector_ApplyState_NonBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/ConnectorRegistrationTest.t.sol:ConnectorRegistrationTest.test_revertOnDuplicateConnectorRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_multipleContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/CustomTokenTransfers.t.sol:CustomTokenTransfersTest.test_returnToTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProof"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_bridgeRootProofFail"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_failOnIncorrectEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_merkleRoot"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/EthClient.t.sol:EthClientTest.test_multipleProofs"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_Revert_delist_Relayer_on_insufficient_settlement_fees"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_hundredTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_checkRelayerFees_for_oneTransfer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_finalizeEpoch_toEth_BridgeDoesNotHaveEnoughEth_DoesNotGivePayout_To_Relayer"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_DiffAddresses_DoubleLocksInSameEpoch_Should_Settle_Twice"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Fees.t.sol:FeesTest.test_toEthFees_SameAddress_DoubleLocksInSameEpoch_Should_Settle_OnlyOnce"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Revert_returnToTara_claimFails_on_onesidedRegistration"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_Single_customToken"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/OneSidedTokenRegistration.t.sol:OneSidedTokenRegistrationTest.test_multipleOnesidedContractsToEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_registerMoreTokens"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateScenarios.t.sol:StateScenarios.testFuzz_testTransferThresholds"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_OnChangedState"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_not_enough_blocks_passed"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_on_zero_value"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_Revert_toEth_without_settlement_fee"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_benchmark_singlebridge_Epoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_emptyEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_futureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_multipleTransfers"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toEth"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/StateTransfers.t.sol:StateTransfersTest.test_toTara"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_acceptBatch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockAccept"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_blockEncodeDecode"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_decodeRecover"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_epochCheck"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_pillarVoteSerialization"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongPrevHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBatchWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_rejectBlockWithWrongSignatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_revertOnFutureEpoch"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_signatures"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_voteHash"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_weightChanges"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_acceptPrNetBlocks"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClientPRNet.t.sol:TaraClientPRNetTest.test_notAcceptChangedBlock"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_Revert_ConnectorRegistration_Not_By_Owner"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_ethBridge"
+      },
+      {
+       "audited": "NOT_RUN",
+       "category": "FAIL->FAIL",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/Upgradeabe.t.sol:UpgradeabilityTest.test_upgrade_taraBridge"
+      },
+      {
+       "audited": "PASS",
+       "category": "PASS->PASS",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/StorageProof.t.sol:StorageOracleTest.test_verifyStorageProof"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_basicMaths"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnOverflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "FAIL",
+       "reason": "call didn't revert at a lower depth than cheatcode call depth",
+       "test": "test/Math.t.sol:MathsTest.test_failOnUnderflow"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "PASS",
+       "reason": "",
+       "test": "test/Math.t.sol:MathsTest.test_minMax"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_DuplicateSignatures"
+      },
+      {
+       "audited": null,
+       "category": "added",
+       "fix": "NOT_RUN",
+       "reason": "setUp failed: vm.tryFfi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands",
+       "test": "test/TaraClient.t.sol:TaraClientTest.test_SignaturesNotSorted"
+      }
+     ],
+     "state": "OK"
+    }
+   }
+  ],
+  "settings": {
+   "coverage": {
+    "enabled": true,
+    "filter": {},
+    "fuzz_seed": "0x1",
+    "ir_minimum": false,
+    "timeout_seconds": 2400
+   },
+   "layout": {
+    "all_contracts": false,
+    "enabled": true,
+    "timeout_seconds": 900
+   },
+   "surface": {
+    "enabled": true,
+    "timeout_seconds": 900
+   },
+   "tests": {
+    "enabled": true,
+    "filter": {},
+    "fuzz_seed": "0x1",
+    "timeout_seconds": 1800
+   }
+  },
+  "summary": {
+   "coverage": {
+    "changed": 41,
+    "covered": 2,
+    "executable": 21,
+    "pairs_ok": 6,
+    "unavailable": 0,
+    "uncovered": 19,
+    "uncovered_ranges": 7
+   },
+   "flags": 3,
+   "layout": {
+    "appended_only": 0,
+    "contracts_compared": 41,
+    "contracts_unavailable": 0,
+    "contracts_with_flagged_changes": 0,
+    "flagged_changes": 0,
+    "pairs_ok": 6,
+    "unavailable": 0
+   },
+   "poc": {
+    "MITIGATED": 3,
+    "POC_NEEDS_UPDATE": 1,
+    "not evaluated (no PoC)": 2
+   },
+   "slither": {
+    "introduced": 2,
+    "pairs": 6,
+    "removed": 14
+   },
+   "surface": {
+    "access_control_related": 0,
+    "changes": 16,
+    "in_finding_scope": 4,
+    "outside_finding_scope": 12,
+    "pairs_ok": 6,
+    "unavailable": 0
+   },
+   "tests": {
+    "FAIL->FAIL": 318,
+    "FAIL->PASS": 0,
+    "PASS->FAIL": 0,
+    "PASS->PASS": 6,
+    "SKIPPED": 0,
+    "added": 28,
+    "added_failing": 18,
+    "pairs": 6,
+    "pairs_ok": 6,
+    "removed": 0,
+    "renamed": 0,
+    "unavailable": 0
+   }
+  },
+  "toolchain": {
+   "fixreview": "0.2.0",
+   "forge": "1.10.1",
+   "line": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64",
+   "platform": "Linux x86_64",
+   "python": "3.13.18",
+   "slither": "0.11.3",
+   "solc_override": null
+  }
+ },
+ "project": "taraxa-bridge",
+ "schema": "fixreview-results-2",
+ "toolchain": {
+  "fixreview": "0.2.0",
+  "forge": "1.10.1",
+  "line": "fixreview 0.2.0, forge 1.10.1, slither 0.11.3, Python 3.13.18, Linux x86_64",
+  "platform": "Linux x86_64",
+  "python": "3.13.18",
+  "slither": "0.11.3",
+  "solc_override": null
+ }
+}

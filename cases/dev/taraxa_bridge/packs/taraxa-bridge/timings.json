@@ -1,0 +1,248 @@
+{
+ "builds": {
+  "43292b0da0": 31,
+  "8897359bbd": 27,
+  "c905118c95": 29,
+  "cc6b08fddf": 31,
+  "dd50260783": 31,
+  "df9e7f3303": 29,
+  "f82dd87c7e": 29
+ },
+ "checks": {
+  "f82dd87c7e..43292b0da0": {
+   "coverage": {
+    "fix": [
+     11,
+     false
+    ]
+   },
+   "layout": {
+    "audited": [
+     8,
+     null
+    ],
+    "contracts": 8,
+    "fix": [
+     8,
+     null
+    ]
+   },
+   "surface": {
+    "audited": [
+     12,
+     true
+    ],
+    "fix": [
+     10,
+     false
+    ]
+   },
+   "tests": {
+    "audited": [
+     28,
+     true
+    ],
+    "fix": [
+     2,
+     false
+    ]
+   }
+  },
+  "f82dd87c7e..8897359bbd": {
+   "coverage": {
+    "fix": [
+     11,
+     false
+    ]
+   },
+   "layout": {
+    "audited": [
+     7,
+     null
+    ],
+    "contracts": 6,
+    "fix": [
+     7,
+     null
+    ]
+   },
+   "surface": {
+    "audited": [
+     12,
+     false
+    ],
+    "fix": [
+     12,
+     false
+    ]
+   },
+   "tests": {
+    "audited": [
+     28,
+     false
+    ],
+    "fix": [
+     30,
+     false
+    ]
+   }
+  },
+  "f82dd87c7e..c905118c95": {
+   "coverage": {
+    "fix": [
+     12,
+     false
+    ]
+   },
+   "layout": {
+    "audited": [
+     8,
+     null
+    ],
+    "contracts": 8,
+    "fix": [
+     7,
+     null
+    ]
+   },
+   "surface": {
+    "audited": [
+     12,
+     true
+    ],
+    "fix": [
+     13,
+     false
+    ]
+   },
+   "tests": {
+    "audited": [
+     28,
+     true
+    ],
+    "fix": [
+     29,
+     false
+    ]
+   }
+  },
+  "f82dd87c7e..cc6b08fddf": {
+   "coverage": {
+    "fix": [
+     16,
+     false
+    ]
+   },
+   "layout": {
+    "audited": [
+     8,
+     null
+    ],
+    "contracts": 8,
+    "fix": [
+     8,
+     null
+    ]
+   },
+   "surface": {
+    "audited": [
+     12,
+     true
+    ],
+    "fix": [
+     15,
+     false
+    ]
+   },
+   "tests": {
+    "audited": [
+     28,
+     true
+    ],
+    "fix": [
+     2,
+     false
+    ]
+   }
+  },
+  "f82dd87c7e..dd50260783": {
+   "coverage": {
+    "fix": [
+     11,
+     false
+    ]
+   },
+   "layout": {
+    "audited": [
+     8,
+     null
+    ],
+    "contracts": 8,
+    "fix": [
+     8,
+     null
+    ]
+   },
+   "surface": {
+    "audited": [
+     12,
+     true
+    ],
+    "fix": [
+     10,
+     false
+    ]
+   },
+   "tests": {
+    "audited": [
+     28,
+     true
+    ],
+    "fix": [
+     28,
+     false
+    ]
+   }
+  },
+  "f82dd87c7e..df9e7f3303": {
+   "coverage": {
+    "fix": [
+     11,
+     false
+    ]
+   },
+   "layout": {
+    "audited": [
+     8,
+     null
+    ],
+    "contracts": 8,
+    "fix": [
+     9,
+     null
+    ]
+   },
+   "surface": {
+    "audited": [
+     12,
+     true
+    ],
+    "fix": [
+     11,
+     false
+    ]
+   },
+   "tests": {
+    "audited": [
+     28,
+     true
+    ],
+    "fix": [
+     2,
+     false
+    ]
+   }
+  }
+ },
+ "generated": "2026-12-10T15:33:32"
+}

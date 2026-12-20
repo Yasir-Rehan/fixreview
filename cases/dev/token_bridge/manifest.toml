@@ -1,0 +1,70 @@
+# fixreview v0 case manifest. DEV SET ONLY (Phase 5A split): never use in the benchmark test set.
+# Source: Trail of Bits, 2026-08-offchain-yield-bearing-bridge-securityreview.pdf (CC BY-SA 4.0).
+# The report gives no per-finding commits; fix commits are inferred from commit messages in PR #205
+# (merge 6813a97 = the report's second target version). Replay is on the PR #205 merge for every finding.
+
+[project]
+name = "token-bridge-ybb"
+repo = "https://github.com/OffchainLabs/token-bridge-contracts"
+clone = "${FIXREVIEW_CLONES}/OffchainLabs_token-bridge-contracts"
+audited = "cdbd23820e0d746e1b505cc8a4463d282a5f36d3"
+install = "npx --yes yarn@1.22.22 install --frozen-lockfile --ignore-scripts --network-timeout 120000"
+poc_dir = "test-foundry/fixreview"
+timebox_seconds = 900
+
+[[finding]]
+id = "TOB-ARBYIELD-1"
+title = "Dead code in the _outboundTransferCustomRefund function"
+severity = "Informational"
+fix = "333ea889e"
+replay = "6813a97a66c54c16a3d1a5692b45569ffae5fa22"
+scope_files = ["contracts/tokenbridge/ethereum/gateway/L1ArbitrumGateway.sol"]
+scope_functions = ["_outboundTransferCustomRefund"]
+# no PoC: dead code has no observable behaviour
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-ARBYIELD-2"
+title = "Undefined behavior when the vault has a loss"
+severity = "Informational"
+fix = "6813a97a66c54c16a3d1a5692b45569ffae5fa22"
+diff_base = "cdbd23820e0d746e1b505cc8a4463d282a5f36d3"
+scope_files = ["contracts/tokenbridge/libraries/vault/MasterVault.sol"]
+scope_functions = ["_convertToSharesRoundDown", "deposit"]
+poc = "pocs/YBB2_DepositAfterLoss.t.sol"
+reference_status = "risk accepted (unresolved)"
+
+[[finding]]
+id = "TOB-ARBYIELD-3"
+title = "Orbit yield-bearing bridge gateway breaks previous assumptions"
+severity = "High"
+fix = "800b4bfc0"
+replay = "6813a97a66c54c16a3d1a5692b45569ffae5fa22"
+scope_files = ["contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol"]
+scope_functions = ["_outboundTransferCustomRefund"]
+poc = "pocs/YBB3_OrbitAcceptsEth.t.sol"
+mitigation_reverts = ["NO_VALUE"]
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-ARBYIELD-4"
+title = "Incomplete supportsInterface function"
+severity = "Informational"
+fix = "a1c4aacf6"
+replay = "6813a97a66c54c16a3d1a5692b45569ffae5fa22"
+diff_base = "cdbd23820e0d746e1b505cc8a4463d282a5f36d3"
+scope_files = ["contracts/tokenbridge/ethereum/gateway/AbsYbbGateway.sol", "contracts/tokenbridge/ethereum/gateway/L1OrbitYbbCustomGateway.sol", "contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol", "contracts/tokenbridge/ethereum/gateway/L1YbbCustomGateway.sol", "contracts/tokenbridge/ethereum/gateway/L1YbbERC20Gateway.sol"]
+scope_functions = ["supportsInterface"]
+poc = "pocs/YBB4_SupportsInterface.t.sol"
+reference_status = "resolved"
+
+[[finding]]
+id = "TOB-ARBYIELD-5"
+title = "Profit distribution can fail unexpectedly"
+severity = "Informational"
+fix = "1d2b7453c"
+replay = "6813a97a66c54c16a3d1a5692b45569ffae5fa22"
+scope_files = ["contracts/tokenbridge/libraries/vault/MasterVault.sol"]
+scope_functions = ["distributePerformanceFee"]
+poc = "pocs/YBB5_IlliquidFeeDistribution.t.sol"
+reference_status = "resolved"
